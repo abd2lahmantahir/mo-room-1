@@ -45,7 +45,7 @@ function skin(L,base,W,H,head){
     const line=(q,pts,w,c)=>{q.strokeStyle=c;q.lineWidth=w;q.lineCap='round';q.beginPath();pts.forEach((p,i)=>{const [x,y]=px(...p);q[i?'lineTo':'moveTo'](x,y)});q.stroke()};
     const pain=L.mood==='pain',warm=has('flush')?.6:has('pale')?0:.22;
     for(const s of[-1,1]){soft(g,...px(s*.48,-.17),95,'#cf4a3c',warm);soft(g,...px(s*.33,0),62,'#5b3340',has('pale')||has('jaundice')||L.old?.34:.18);soft(g,...px(s*.33,.16),62,'#6b4438',.24);soft(g,...px(s*.075,-.225),13,'#2a100c',.85)}
-    soft(g,...px(0,-.17),44,'#cf4a3c',warm*.7);if(has('flush'))soft(g,...px(0,.5),150,'#cf4a3c',.28);
+    soft(g,...px(0,-.17),44,'#cf4a3c',warm*.7);if(has('flush'))soft(g,...px(0,.5),150,'#cf4a3c',.28);if(has('xanth'))for(const s of[-1,1]){g.filter='blur(2px)';g.fillStyle='#efc548f0';for(const [x,y,r] of[[.2,.175,14],[.25,.195,11],[.215,.035,11]]){const [X,Y]=px(s*x,y);blob(g,X,Y,r*.7,1.7);b.filter='blur(3px)';b.fillStyle='#d8d8d8';blob(b,X,Y,r*.7,1.7);b.filter='none'}g.filter='none'}
     for(const s of[-1,1])for(let i=0;i<170;i++){const u=rn(),x=.12+u*.42,y=.285+Math.sin(u*2.5)*.05+(pain?(1-u)**2*.05-u*.03:0)+(rn()-.5)*.045*(1-u*.65);line(g,[[s*x,y],[s*(x+.03+u*.02),y+.022-u*.04]],2.2,L.old?'#8d8681aa':'#1b1311bb')}
     b.filter='blur(2px)';if(pain){for(const s of[-1,1])line(b,[[s*.045,.27],[s*.03,.37]],5,'#3a3a3a');for(const y of[.45,.53])line(b,[[-.24,y-.015],[-.08,y+.012],[.08,y+.012],[.24,y-.015]],4,'#4c4c4c')}
     if(L.old)for(const s of[-1,1]){for(let i=0;i<4;i++)line(b,[[s*.5,.11-i*.025],[s*(.6+i*.01),.16-i*.06]],3.4,'#444');line(b,[[s*.2,-.02],[s*.33,-.055],[s*.46,-.02]],3.4,'#444');line(b,[[s*.17,-.24],[s*.27,-.37],[s*.29,-.48]],6,'#303030')}b.filter='none';
@@ -82,7 +82,7 @@ function eyeMat(L){const has=q=>L.signs.includes(q);return PM({roughness:.12,cle
   for(let i=0;i<(has('redeye')?230:30);i++){let a=rn()*6.283,r=170+rn()*60;g.strokeStyle=`rgba(${185+rn()*25|0},22,28,${has('redeye')?.35+rn()*.5:.2})`;g.lineWidth=1+rn()*(has('redeye')?2.6:1);g.beginPath();g.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);for(let k=0;k<8&&r>92;k++){r-=9+rn()*10;a+=(rn()-.5)*.17;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}g.stroke()}
   g.filter='blur(3px)';g.fillStyle='#1d0f09';g.beginPath();g.arc(cx,cy,71,0,7);g.fill();g.filter='none';const k=g.createRadialGradient(cx,cy,20,cx,cy,67);k.addColorStop(0,'#80502b');k.addColorStop(.75,'#4e2d18');k.addColorStop(1,'#1d100a');g.fillStyle=k;g.beginPath();g.arc(cx,cy,67,0,7);g.fill();
   for(let i=0;i<130;i++){const a=rn()*6.283;g.strokeStyle=rn()<.5?'#a06c3d66':'#2a160a77';g.lineWidth=1.6;g.beginPath();g.moveTo(cx+Math.cos(a)*27,cy+Math.sin(a)*27);g.lineTo(cx+Math.cos(a)*61,cy+Math.sin(a)*61);g.stroke()}
-  g.fillStyle='#050303';g.beginPath();g.arc(cx,cy,26,0,7);g.fill()})})}
+  if(has('arcus')){g.strokeStyle='#e6e8e2';g.lineWidth=14;g.filter='blur(1.5px)';g.beginPath();g.arc(cx,cy,60,0,7);g.stroke();g.filter='none'}g.fillStyle='#050303';g.beginPath();g.arc(cx,cy,26,0,7);g.fill()})})}
 
 function hand(p,at,dir,up,mat,c,puff){const h=new T.Group(),z=new T.Vector3(...dir).normalize(),y=new T.Vector3(...up),x=new T.Vector3().crossVectors(y,z).normalize();y.crossVectors(z,x);
   h.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));h.position.set(...at);h.name='hand';p.add(h);
@@ -100,7 +100,7 @@ export function person(L0){
   const shins=[];for(const s of[-1,1]){tube(g,[[s*.085,.5,-.02],[s*.105,.515,.2],[s*.12,.5,.42]],[.088,.083,.066],pt);const k=new T.Group();k.position.set(s*.12,.49,.42);g.add(k);orb(k,pt,0,.003,0,[.067,.067,.067]);tube(k,[[0,0,.004],[0,-.16,.028],[0,-.38,.012]],[.062,.058,.046],pt);orb(k,shoe,0,-.435,.07,[.043,.036,.115]);shins.push(k)}
   const fw=L.sex==='f',W=fw?.9:1,lean=L.lean||0;u.position.set(0,.52,0);u.rotation.x=lean;
   const top=[[.375,.185*W,.1,-.002],[.425,.158*W,.082,-.006],[.462,.1,.066,-.006],[.485,.058,.056,-.004]];
-  const tor=loft(u,has('belly')?[[-.03,.17,.135,.01],[.05,.185,.185,.055],[.14,.18,.205,.075],[.24,.16,.15,.035],[.31,.163,.122,.01],...top]:[[-.03,.165*W,.118,0],[.07,.15*W,.112,.005],[.18,.158*W,.112,.004],[.29,.178*W,.116,.004],...top],sh);
+  const tor=loft(u,has('obese')?[[-.03,.2,.16,.02],[.05,.222,.2,.045],[.14,.218,.205,.052],[.24,.198,.168,.03],[.31,.186,.135,.012],[.375,.186,.108,0],[.425,.16,.086,-.006],[.462,.1,.068,-.006],[.485,.058,.056,-.004]]:has('thin')?[[-.03,.135,.098,0],[.07,.125,.092,.004],[.18,.132,.092,.004],[.29,.152,.096,.002],[.375,.168,.088,-.002],[.425,.15,.076,-.006],[.462,.095,.062,-.006],[.485,.055,.053,-.004]]:has('belly')?[[-.03,.17,.135,.01],[.05,.185,.185,.055],[.14,.18,.205,.075],[.24,.16,.15,.035],[.31,.163,.122,.01],...top]:[[-.03,.165*W,.118,0],[.07,.15*W,.112,.005],[.18,.158*W,.112,.004],[.29,.178*W,.116,.004],...top],sh);
   tube(u,[[0,.44,-.012],[0,.53,-.004],[0,.64,.004]],[.056,.047,.052],arm,12);
   if(!scarf){const k=add(u,new T.TorusGeometry(.056,.0075,10,40),M(mixc(L.shirt,'#000',.2)),0,.483,-.003);k.rotation.x=Math.PI/2-.06}
   if(has('goitre'))orb(u,arm,0,.53,.019,[.057,.05,.046],36);
@@ -141,8 +141,11 @@ export function person(L0){
   else{const lg=L.style==='long';sd=77;const m=strands(L.hair||'#15110f');
     shell(hd,L,m,(x,y,z)=>{const a=Math.abs(x),lim=z>.12?.6-.18*a*a-.02*Math.sin(x*21)-.5*ss(.62,.98,a):z>-.12?.12-(.12-z)*1.6:-.42;return y-lim},lg?.1:.085,.02);
     if(lg){const c=add(hd,new T.CylinderGeometry(.118,.14,.3,60,8,true,Math.PI*.42,Math.PI*1.16),m,0,-.135,-.022),P=c.geometry.attributes.position;for(let i=0;i<P.count;i++){const a=Math.atan2(P.getX(i),P.getZ(i)),k=1+.035*Math.sin(a*13)+.02*Math.sin(a*29);P.setX(i,P.getX(i)*k);P.setZ(i,P.getZ(i)*k);if(P.getY(i)<-.14)P.setY(i,P.getY(i)+.02*Math.sin(a*9))}c.geometry.computeVertexNormals()}}
+  if(has('bundle')&&L.baby){const b=person(L.baby),bh=b.userData.hd,w=cloth('#f4ead2',2),B=new T.Group();b.userData.lids.forEach(l=>l.rotation.x=-.22);b.userData.lows.forEach(l=>l.rotation.x=.36);
+    B.position.set(.03,.235,.235);B.rotation.set(-.35,0,-1.12);u.add(B);bh.removeFromParent();bh.position.set(0,.17,0);bh.rotation.set(.1,.25,.1);bh.scale.setScalar(.66);B.add(bh);
+    tube(B,[[0,-.21,.0],[0,-.12,0],[0,0,0],[0,.075,-.005]],[.035,.072,.083,.06],w,30);const f=add(B,new T.TorusGeometry(.062,.02,14,40),w,0,.09,.002);f.rotation.x=Math.PI/2;const s=tube(B,[[-.07,.07,.045],[0,0,.083],[.075,-.07,.035]],[.006,.009,.006],M('#8cc0b0'),20);g.userData.babyHead=bh}
   if(L.child){g.scale.setScalar(.72);hd.scale.setScalar(1.22)}
-  g.userData={L,u,hd,lids,lows,mo,cav,ring,teeth,tongue,gum,tor,arms,shins,tips:arms[L.pose].userData.tips,resttips:arms.rest.userData.tips,hands:Object.values(arms).flatMap(A=>A.children.filter(o=>o.name==='hand')),open:0,pull:0,tremor:has('tremor')};
+  g.userData={babyHead:g.userData.babyHead,L,u,hd,lids,lows,mo,cav,ring,teeth,tongue,gum,tor,arms,shins,tips:arms[L.pose].userData.tips,resttips:arms.rest.userData.tips,hands:Object.values(arms).flatMap(A=>A.children.filter(o=>o.name==='hand')),open:0,pull:0,tremor:has('tremor')};
   return g}
 
 // Moves one person. o: time, breathing rate, distress 0-1, focus, seconds since focus, talking, refill seconds, weak
