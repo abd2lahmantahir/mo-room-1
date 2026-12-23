@@ -35,10 +35,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .spot span{background:var(--teal);border:2px solid #fff;border-radius:15px;padding:2px 10px;box-shadow:0 2px 6px #0005;white-space:nowrap}.spot.done span{background:#52696b}
 #say{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;max-width:560px;background:#fff;color:#14282a;border-radius:14px;padding:11px 15px;box-shadow:0 3px 14px #0004;font-size:17px;line-height:1.4}
 #say b{display:block;font-size:14px;color:var(--teal)}#say.bad{background:#b8321f;color:#fff}#say.bad b{color:#ffe0d8}
+#call{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#08302f;color:#fff;text-align:center;transition:transform .6s cubic-bezier(.7,0,.3,1)}#call[hidden]{display:none}#call.up{transform:translateY(-101%)}#call span{display:block;font-weight:700;font-size:19px;color:#bfe3da}
+#call b{display:block;font:800 clamp(84px,17vmin,170px)/1.05 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:#ffcf3f;animation:blink .5s steps(2,jump-none) 3}#call b.txt{font-size:clamp(30px,7vmin,60px);color:#fff;padding:8px 18px}#call.red{background:#b8321f}#call.red span{color:#ffe0d8}@keyframes blink{from{opacity:.25}to{opacity:1}}
+#callbtn{display:block;width:100%;max-width:340px;padding:12px 20px 14px;margin:4px 0 0;font:800 44px/1.05 Archivo,sans-serif;font-variant-numeric:tabular-nums}#callbtn small{display:block;font:700 17px/1.4 "Atkinson Hyperlegible",sans-serif}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#14282a;font-weight:700;padding:20px;text-align:center}
 </style>
 <div id="top"><div id="who"><b>MO Room 1</b><small>First-person clinic cases</small></div><span id="mins"></span><button id="notes" hidden>Notes</button><button id="snd" aria-pressed="false">Sound off</button></div>
-<div id="stage"><div id="load">Opening the clinic room...</div><div id="spots"></div><div id="cond" hidden><span></span><div><i></i></div></div><div id="say" hidden aria-live="polite"></div></div>
+<div id="stage"><div id="load">Opening the clinic room...</div><div id="spots"></div><div id="call" hidden aria-live="assertive"></div><div id="cond" hidden><span></span><div><i></i></div></div><div id="say" hidden aria-live="polite"></div></div>
 <style>
 #panel{grid-area:panel;overflow:auto;padding:14px;height:34dvh;border-top:1px solid var(--line)}
 #panel h2{font-size:20px;margin-bottom:4px}#panel p{margin:0 0 10px;color:var(--soft)}
@@ -62,6 +65,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <style>
 .trace{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;background:#fff6f3;text-align:left}.trace img{display:block;width:100%}.trace span{display:block;padding:8px 12px;font-size:15px;font-weight:700;color:#14282a}
 .book{background:light-dark(#fffaf0,#24332b);border:1.5px solid light-dark(#dccfae,#4a5a4a);border-radius:10px;padding:0 13px;margin-bottom:14px}.book summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.book summary::after{content:"Hide";margin-left:auto;font-weight:400;font-size:14px;color:var(--soft)}.book:not([open]) summary::after{content:"Show"}.book div{overflow-x:auto}.book table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}.book th,.book td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid light-dark(#e6dcc2,#3b4a3d)}.book tr:first-child th{color:var(--soft);font-weight:400}#panel .book p{margin:9px 0 11px;font-size:15px;color:var(--ink)}#big img.fit{min-height:0;height:auto;width:min(100%,1100px)}
+.trace em{display:block;position:relative;width:fit-content;max-width:100%;margin:auto;font-style:normal}.trace.light{background:light-dark(#ecf0ee,#ecf0ee)}.trace svg{display:block;width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 "Atkinson Hyperlegible",sans-serif;font-style:normal;background:#0f5a5c;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008}.pin.hot{background:#c93a12}
+.key{list-style:none;counter-reset:k;margin:-4px 0 14px;padding:0;display:grid;gap:6px}.key li{counter-increment:k;display:grid;grid-template-columns:26px 1fr;gap:9px;line-height:1.35;padding:2px 0}.key li::before{content:counter(k);width:24px;height:24px;border-radius:50%;background:#0f5a5c;color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}.key .hot{font-weight:700}.key .hot::before{background:#c93a12}
+.hear{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.hear button{flex:1 1 90px;min-height:48px;padding:0 8px;border:1.5px solid var(--teal);border-radius:10px;font-weight:700;background:var(--card)}.hear button[aria-pressed=true]{background:var(--teal);color:#fff}.hear i{font-style:normal;font-size:13px;margin-right:3px}#panel .hear p{flex:1 0 100%;margin:0;min-height:24px;font-size:15px}.snd{margin:0 0 14px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}.snd svg{display:block;width:100%}.snd figcaption{font-size:15px;margin-top:4px}#panel .find{color:var(--ink);font-size:17px}.stick{position:sticky;bottom:-2px;width:100%;box-shadow:0 0 0 14px var(--bg)}
+@media (max-width:899px){#app.pic #panel{height:58dvh}#app.pic #say{display:none}}
+.cred{margin:-8px 0 12px!important}.sheet{display:grid;gap:7px;margin:0 0 14px}.sheet button{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:10px;align-items:center;min-height:46px;padding:7px 12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}.sheet span{color:var(--soft);line-height:1.35}.sheet [aria-expanded=true]{border-color:var(--teal)}.sheet [aria-expanded=true] span{color:var(--ink)}
+.rab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}.rab div{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card)}.rab span{display:block;font-size:14px;color:var(--soft)}.rab b{display:block;font-size:18px;line-height:1.25}#panel .rab p{margin:4px 0 0;font-size:14.5px;line-height:1.35}.rab .a{color:light-dark(#8a5a00,#f0b93a)}
+.film{background:#000}.film img{max-height:52vh;object-fit:contain}.film span{background:#0b1514;color:#e9f2ef}#panel .grp{margin:16px 0 8px}.note a{color:inherit}
+#big .zoom{display:block;padding:0;margin:auto;width:100%;height:100%;cursor:zoom-in}#big .zoom img{width:100%;height:100%;min-height:0;object-fit:contain}#big .zoom.in{width:max(230vw,170vh);height:auto;cursor:zoom-out}#big .zoom.in img{height:auto}
 #big{position:fixed;inset:0;z-index:9;background:#10201f;display:grid;grid-template-rows:auto minmax(0,1fr)}#big[hidden]{display:none}#big header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;color:#fff}#big header button{min-height:44px;padding:0 16px;border:1.5px solid #ffffff77;border-radius:9px;font-weight:700}
 #big div{overflow:auto;overscroll-behavior:contain;display:grid;align-items:center}#big img{display:block;height:min(100%,50vw);min-height:min(100%,470px);max-width:none;margin:auto}
 </style>
@@ -70,6 +82,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </div>
 <div id="big" hidden role="dialog" aria-label="12-lead ECG"><header><span>Drag to see all 12 leads</span><button data-shut>Close</button></header><div tabindex="0"></div></div>
 <script src="cases.js"></script>
+<script src="exam.js"></script>
+<script src="sounds.js"></script>
 <script src="ecg.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 <script type="module" src="game.js"></script>
