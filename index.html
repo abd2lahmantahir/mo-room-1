@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MO Room 1: free cases</title>
+<meta name="claude:search" content="A first-person 3D medical case game set in a small clinic room. You call a patient in, ask history questions, tap parts of the body to examine, take vital signs, order tests, commit to a diagnosis and choose treatment. Each case is marked with reasons, like a clinical OSCE or patient simulator for doctors preparing for a specialist entrance exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201f);--ink:light-dark(#14282a,#e9f2ef);--soft:light-dark(#51666a,#a8bcba);--card:light-dark(#eff5f3,#1a2f2e);--line:light-dark(#cfdedb,#2d4847);--teal:#0f5a5c;--acc:#d8481f;--ok:light-dark(#127a5a,#57d3a4);--bad:light-dark(#b8321f,#ff9180)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"top" "stage" "panel" "tabs"}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#top{grid-area:top;background:var(--teal);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:56px}
+#top b{font:800 17px/1.15 Archivo,sans-serif;display:block}#top small{font-size:13px;opacity:.85;display:block;line-height:1.25}
+#who{flex:1}#top button{min-height:44px;padding:0 12px;border:1.5px solid #ffffff66;border-radius:9px;font-weight:700;font-size:15px}
+#mins{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#stage{grid-area:stage;position:relative;background:#cfe0da;overflow:hidden;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cond{position:absolute;left:12px;right:12px;top:10px;max-width:340px;background:#10201fd9;color:#fff;border-radius:9px;padding:7px 11px;font-size:14px;font-weight:700}
+#cond div{height:8px;border-radius:4px;background:#ffffff40;margin-top:5px;overflow:hidden}#cond i{display:block;height:100%;background:#4fd39d;transition:width .5s}
+.spot{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff}
+.spot span{background:var(--teal);border:2px solid #fff;border-radius:15px;padding:2px 10px;box-shadow:0 2px 6px #0005;white-space:nowrap}.spot.done span{background:#52696b}
+#say{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;max-width:560px;background:#fff;color:#14282a;border-radius:14px;padding:11px 15px;box-shadow:0 3px 14px #0004;font-size:17px;line-height:1.4}
+#say b{display:block;font-size:14px;color:var(--teal)}#say.bad{background:#b8321f;color:#fff}#say.bad b{color:#ffe0d8}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#14282a;font-weight:700;padding:20px;text-align:center}
+</style>
+<div id="top"><div id="who"><b>MO Room 1</b><small>First-person clinic cases</small></div><span id="mins"></span><button id="notes" hidden>Notes</button><button id="snd" aria-pressed="false">Sound off</button></div>
+<div id="stage"><div id="load">Opening the clinic room...</div><div id="spots"></div><div id="cond" hidden><span></span><div><i></i></div></div><div id="say" hidden aria-live="polite"></div></div>
+<style>
+#panel{grid-area:panel;overflow:auto;padding:14px;height:34dvh;border-top:1px solid var(--line)}
+#panel h2{font-size:20px;margin-bottom:4px}#panel p{margin:0 0 10px;color:var(--soft)}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.list button{min-height:48px;text-align:left;padding:9px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);line-height:1.35}
+.list button:hover:not(:disabled){border-color:var(--teal)}.list .used{opacity:.62}.list .on{border:2.5px solid var(--acc);background:var(--bg)}
+.list small{display:block;color:var(--soft)}
+.go{min-height:50px;padding:0 22px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;margin-top:12px}.go:disabled{opacity:.45;cursor:default}
+.alt{min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;margin-top:12px}
+#tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--teal);padding:5px 4px max(5px,env(safe-area-inset-bottom));gap:3px}
+#tabs button{color:#fff;min-height:48px;border-radius:9px;font-weight:700;font-size:clamp(12px,3.2vw,15px);padding:0 1px}
+#tabs button[aria-pressed=true]{background:#fff;color:#0f5a5c}#tabs button:disabled{opacity:.45}
+.case{position:relative;padding-left:22px!important}.case::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:8px 0 0 8px;background:#e0b325}.case.Red::before{background:#d0342c}
+.score{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0}.score div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.score i{display:block;height:100%;background:var(--ok)}.score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:800 46px/1 Archivo,sans-serif}.why{list-style:none;margin:8px 0 18px;padding:0}.why li{padding:9px 0;border-bottom:1px solid var(--line)}.why b{display:block}.g{color:var(--ok)}.r{color:var(--bad)}
+.learn{background:var(--teal);color:#fff;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:17px}
+#panel h3{font-size:17px;margin-top:16px}.note{font-size:14px}
+.full #panel{height:auto}.full #app,#app.full{grid-template-rows:auto 26dvh minmax(0,1fr) 0}#app.full #tabs{display:none}#app.full #panel{height:100%}
+@media (min-width:900px){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 410px;grid-template-areas:"top top" "stage panel" "stage tabs"}#app.full{grid-template-rows:auto minmax(0,1fr) 0;grid-template-columns:minmax(0,1fr) 480px}#panel,#app.full #panel{height:100%;border-left:1px solid var(--line)}#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>
+.trace{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px;background:#fff6f3;text-align:left}.trace img{display:block;width:100%}.trace span{display:block;padding:8px 12px;font-size:15px;font-weight:700;color:#14282a}
+#big{position:fixed;inset:0;z-index:9;background:#10201f;display:grid;grid-template-rows:auto minmax(0,1fr)}#big[hidden]{display:none}#big header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;color:#fff}#big header button{min-height:44px;padding:0 16px;border:1.5px solid #ffffff77;border-radius:9px;font-weight:700}
+#big div{overflow:auto;overscroll-behavior:contain;display:grid;align-items:center}#big img{display:block;height:min(100%,50vw);min-height:min(100%,470px);max-width:none;margin:auto}
+</style>
+<div id="panel"></div>
+<div id="tabs"></div>
+</div>
+<div id="big" hidden role="dialog" aria-label="12-lead ECG"><header><span>Drag to see all 12 leads</span><button data-shut>Close</button></header><div tabindex="0"></div></div>
+<script src="cases.js"></script>
+<script src="ecg.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
