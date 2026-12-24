@@ -1,3 +1,4 @@
+// © 2026 Dr. Abdullah, MO Room 1. All rights reserved. Do not copy, re-upload or resell. BodyParts3D pictures: CC BY-SA 2.1 Japan.
 // Chest sounds, made from scratch. SOUND.make(type, breathsPerMin | pulse) -> samples at 22050 Hz
 (()=>{
 const SR=22050;let sd=1;const rn=()=>(sd=(sd*16807)%2147483647)/1073741823.5-1;

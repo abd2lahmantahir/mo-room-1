@@ -1,3 +1,4 @@
+// © 2026 Dr. Abdullah, MO Room 1. All rights reserved. Do not copy, re-upload or resell. BodyParts3D pictures: CC BY-SA 2.1 Japan.
 // The 3D clinic room, the patients and the camera.
 import * as T from 'three';
 import {person,animate} from './people.js';

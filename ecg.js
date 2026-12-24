@@ -1,3 +1,4 @@
+// © 2026 Dr. Abdullah, MO Room 1. All rights reserved. Do not copy, re-upload or resell. BodyParts3D pictures: CC BY-SA 2.1 Japan.
 // Draws a standard 12-lead ECG: 25 mm/s, 10 mm/mV, 3 rows of 4 leads plus a lead II rhythm strip.
 // Only I, II and V1-V6 are modelled. III, aVR, aVL and aVF are calculated from I and II, as a real machine does.
 (()=>{

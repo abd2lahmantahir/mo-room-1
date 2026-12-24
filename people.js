@@ -1,3 +1,4 @@
+// © 2026 Dr. Abdullah, MO Room 1. All rights reserved. Do not copy, re-upload or resell. BodyParts3D pictures: CC BY-SA 2.1 Japan.
 // Patients: one sculpted head and body each, with the signs painted into skin, eyes and mouth.
 import * as T from 'three';
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.82,...o}),PM=o=>new T.MeshPhysicalMaterial(o);

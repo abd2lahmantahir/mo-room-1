@@ -1,3 +1,4 @@
+// © 2026 Dr. Abdullah, MO Room 1. All rights reserved. Do not copy, re-upload or resell. BodyParts3D pictures: CC BY-SA 2.1 Japan.
 // The 4 free cases of MO Room 1.
 window.CASES=[
 {id:"dm",cat:"NCD clinic",name:"Encik Salleh",age:"52, male",triage:"Follow-up",cc:"Diabetes, 3-month review",open:"Just here for my medicine, doctor. I feel fine.",
