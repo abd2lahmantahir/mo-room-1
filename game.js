@@ -83,7 +83,7 @@ function draw(){
   const m=S.scr!=='case',c=cs(),q=S.q;$('app').classList.toggle('full',m);$('app').classList.toggle('pic',!m&&S.tab==='Examine'&&!!S.focus&&S.view!=='notes');$('notes').hidden=m;
   $('who').innerHTML=c&&S.id?`<b>${c.name}</b><small>${c.age}${q&&q.tag&&S.scr!=='sum'?`. ${q.tag}`:''}</small>`:'<b>MO Room 1</b><small>First-person clinic cases</small>';
   $('mins').textContent=c&&S.scr==='case'?S.time+' min':'';
-  $('cond').hidden=!(S.scr==='case'&&c.limit);if(!$('cond').hidden){$('cond').querySelector('span').textContent=S.cond>60?'Unstable: act quickly':S.cond>30?'Getting worse':'About to collapse';const i=$('cond').querySelector('i');i.style.width=S.cond+'%';i.style.background=S.cond>60?'#4fd39d':S.cond>30?'#f0b93a':'#ff6a55'}
+  $('cond').hidden=!(S.scr==='case'&&c.limit);if(!$('cond').hidden){$('cond').querySelector('span').textContent=S.cond>60?'Unstable: act fast':S.cond>30?'Getting worse':'About to collapse';const i=$('cond').querySelector('i');i.style.width=S.cond+'%';i.style.background=S.cond>60?'#4fd39d':S.cond>30?'#f0b93a':'#ff6a55'}
   room?.distress(c&&c.limit&&!m?1-S.cond/100*.75:0);
   $('tabs').innerHTML=m?'':TABS.map(t=>`<button data-tab="${t}" aria-pressed="${S.tab===t}" ${t==='Treat'&&S.dx===null?'disabled':''}>${t}</button>`).join('');
   $('spots').innerHTML=!m&&S.tab==='Examine'&&!S.focus?regs(c).filter(k=>!c.baby&&!['spec','dve','head'].includes(k)).map(k=>`<button class="spot ${S.e.includes(k)?'done':''}" data-e="${k}" data-k="${k}" aria-label="Examine ${REG[k]}"><span>${SHORT[k]||REG[k]}</span></button>`).join(''):'';

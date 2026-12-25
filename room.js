@@ -34,6 +34,12 @@ export function makeRoom(stage){
   // eye chart and notice
   const chart=paint(300,420,(g,w,h)=>{g.fillStyle='#fffef8';g.fillRect(0,0,w,h);g.fillStyle='#1b2a2c';g.textAlign='center';[['E',110,105],['F P',66,175],['T O Z',46,232],['L P E D',34,280],['P E C F D',25,320],['E D F C Z P',18,352]].forEach(([t,s,y])=>{g.font='700 '+s+'px Archivo,Arial';g.fillText(t,w/2,y)})});
   add(S,new T.PlaneGeometry(.42,.59),M('#fff',{map:chart}),.72,1.72,-2.985);
+  // wall clock: shows the real time on the player's phone
+  const face=paint(512,512,(g,w)=>{const c=w/2;g.fillStyle='#fffef8';g.fillRect(0,0,w,w);g.fillStyle='#14282a';g.textAlign='center';g.textBaseline='middle';g.font='800 66px Archivo,Arial';for(let i=0;i<60;i++){const a=i*Math.PI/30,q=i%5===0;g.save();g.translate(c,c);g.rotate(a);g.fillRect(q?-5:-2,-242,q?10:4,q?30:16);g.restore();if(q)g.fillText(i/5||12,c+Math.sin(a)*172,c-Math.cos(a)*172+4)}});
+  const clock=new T.Group();clock.position.set(.13,1.74,-2.985);S.add(clock);const rim=add(clock,new T.CylinderGeometry(.235,.235,.04,48),dark);rim.rotation.x=Math.PI/2;add(clock,new T.CircleGeometry(.212,48),new T.MeshBasicMaterial({map:face}),0,0,.022).castShadow=false;
+  const hand=(w,l,b,c,z)=>{const h=new T.Group();h.position.z=z;add(h,new T.PlaneGeometry(w,l+b),new T.MeshBasicMaterial({color:c}),0,(l-b)/2,0).castShadow=false;clock.add(h);return h};
+  const hh=hand(.02,.105,.02,'#14282a',.025),mh=hand(.014,.165,.025,'#14282a',.028),sh=hand(.006,.18,.04,'#d8481f',.031);add(clock,new T.CircleGeometry(.013,20),new T.MeshBasicMaterial({color:'#d8481f'}),0,0,.033);
+  const tell=()=>{const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,t=-Math.PI*2;sh.rotation.z=t*s/60;mh.rotation.z=t*m/60;hh.rotation.z=t*(d.getHours()%12+m/60)/12};tell();
   // examination couch with curtain
   box(S,.72,.12,1.75,M('#2f7f86'),1.62,.66,-2);box(S,.7,.05,1.7,white,1.62,.74,-2);box(S,.6,.1,.32,M('#dfeeee'),1.62,.81,-2.62);for(const x of[1.32,1.92])for(const z of[-2.75,-1.25])box(S,.05,.62,.05,steel,x,.31,z);
   box(S,.02,.03,2.1,steel,1.16,2.25,-2);for(let i=0;i<9;i++)add(S,new T.CylinderGeometry(.045,.055,1.65,10),M(i%2?'#e7a977':'#efbc90'),1.16,1.42,-2.96+i*.075);
@@ -69,7 +75,7 @@ export function makeRoom(stage){
       const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,k=calm?1:.075;pos.lerp(gp,k);aim.lerp(ga,k);yaw+=(ty-yaw)*.2;pitch+=(tp-pitch)*.2;
       cam.position.copy(pos);cam.position.y+=calm?0:Math.sin(t*1.3)*.0025;cam.lookAt(aim);cam.rotateOnWorldAxis(new T.Vector3(0,1,0),yaw);cam.rotateX(pitch);
       for(const o of[pat,mum]){if(!o)continue;const me=o===pat;animate(o.userData,{t,me,rate:me?rate:15,distress:me?distress:0,focus:me?focus:null,since:(now-fT)/1000,talking:now<talk&&(mum?!me:me),crt,weak})}
-      R.render(S,cam)}
+      tell();R.render(S,cam)}
   };
   let drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,ty,tp]});addEventListener('pointermove',e=>{if(!drag)return;ty=Math.max(-.95,Math.min(.95,drag[2]+(e.clientX-drag[0])*.004));tp=Math.max(-.45,Math.min(.35,drag[3]+(e.clientY-drag[1])*.003))});addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
   return D;
